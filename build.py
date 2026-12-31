@@ -1,5 +1,7 @@
 from pathlib import Path
 
+from ar import AR
+
 page = Path("page.html").read_text()
 for marker, filename in (
     ("CORE", "core.js"),
@@ -13,3 +15,9 @@ for marker, filename in (
     page = page.replace(token, Path(filename).read_text())
 
 Path("public/index.html").write_text(page)
+
+for english, arabic in AR:
+    assert english in page, "ar.py is out of date: " + english
+    page = page.replace(english, arabic)
+Path("public/ar").mkdir(exist_ok=True)
+Path("public/ar/index.html").write_text(page)

@@ -3,6 +3,7 @@
 .side{justify-content:center;gap:clamp(1.4rem,5svh,3.5rem);padding:1.75rem 0;min-width:0}
 h1{font-size:min(10.5vw,17svh,10.5rem);line-height:.84;letter-spacing:-.035em;color:var(--safe)}
 .lead{font-size:clamp(1.35rem,2vw,2rem);line-height:1.27;letter-spacing:-.035em;max-width:16em;text-wrap:balance;margin-top:1.5rem}
+#other{display:inline-block;margin-top:.8rem;padding:.3rem 0;font-weight:500;color:inherit;text-underline-offset:4px}
 .now{max-width:24rem;gap:.5rem;grid-template-columns:minmax(0,1fr)}
 .control-label,.seed-box,.actions,.tools,.caption,.gallery-links{display:flex;align-items:center;justify-content:space-between}
 .control-label{gap:1rem}

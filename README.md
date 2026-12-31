@@ -19,7 +19,9 @@ Open http://127.0.0.1:51823/ or open `public/index.html` directly.
 
 `core.js` handles color calculations. `combinations.js` contains the collection and converts it to wheel state. The artwork in `prints.js` follows the same order as the collection. Each print uses the four palette colors for its background and shapes.
 
-`page.html`, `gallery.css` and `gallery.js` define the interface. Run the tests and rebuild after editing these sources. The build writes `public/index.html`.
+`page.html`, `gallery.css` and `gallery.js` define the interface. Run the tests and rebuild after editing these sources. The build writes `public/index.html` and the Arabic page, `public/ar/index.html`.
+
+The Arabic page comes from the same sources. `ar.py` holds its wording. The build stops if an English phrase changes without it. New English text needs a line there too.
 
 ## Publish
 
