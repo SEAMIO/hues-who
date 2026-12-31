@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Pick one colour, choose a harmony and get a full light and dark theme, with text you can read and code to copy. Free, by SEAMIO."><link rel="canonical" href="https://hue.seamio.dev/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Hue's Who: one colour in, a whole theme out</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="It all starts with the main color you choose. Turn the wheel to get six color combinations, check text contrast and build a light and dark theme. Free, by SEAMIO."><link rel="canonical" href="https://hue.seamio.dev/"><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Hue's Who | Color combinations that work</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Readex+Pro:wght@300;400;500;700&display=swap">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -7,19 +7,19 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3,p{margin:
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 /* One picture: the wheel in the middle, everything it causes around it */
-.pick{--d:min(91svh,100vw - 25.6rem);position:relative;min-height:max(92svh,40rem);display:grid;grid-template-columns:1fr var(--d);padding:0 clamp(0rem,4vw,5rem) 0 2.2rem;gap:1.5rem;overflow:clip}
-.side{gap:1rem;color:var(--safe);position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:1.5rem 0 2.4rem;min-width:19rem}
-h1{color:var(--ink);font:400 min(7.4vw,15svh,8rem)/.82 "Bagel Fat One",sans-serif;letter-spacing:-.02em}h1 span{display:block}
+.pick{position:relative;display:grid;grid-template-columns:1fr var(--d);overflow:clip}
+.side{color:var(--safe);position:relative;z-index:2;display:flex;flex-direction:column}
+h1{font-family:"Bagel Fat One",sans-serif;font-weight:400}h1 span{display:block}
 .disc{position:relative;width:var(--d);aspect-ratio:1;align-self:center;justify-self:end}.disc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .disc circle{cursor:pointer}.disc text{font:500 21px "Readex Pro",sans-serif;pointer-events:none}.disc .j{font-weight:400}
 .wheel{position:absolute;inset:23.4%;touch-action:none;border-radius:50%}.wheel canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;border-radius:50%}
 .sw{color:var(--ink);display:flex;width:max-content;background:var(--surface);border-radius:99px;padding:.25rem}.sw button{border:0;background:none;border-radius:99px;padding:.4rem .9rem;font-size:.92rem}.sw [aria-pressed=true]{background:var(--ink);color:var(--surface)}
 .get{border:0;border-radius:99px;background:var(--accent);color:var(--on-accent);padding:.7rem 1.4rem;font-weight:500}
-.now{display:grid;gap:.15rem;max-width:21rem}.now h2{font:400 2.6rem/1.05 "Bagel Fat One",sans-serif}
+.now{display:grid}
 .harm{display:flex;gap:.3rem;margin-left:-.45rem}.harm button{flex:0 1 3.4rem;min-width:0;aspect-ratio:1;padding:.2rem;border:0;border-radius:50%;background:none}.harm button:hover{background:var(--surface)}.harm [aria-pressed=true]{background:var(--ink)!important;color:var(--surface)}
 .harm svg{overflow:visible;display:block;width:100%;height:100%;fill:currentColor;stroke:currentColor}.hname{font-weight:500;margin-top:.5rem}.hsay{max-width:21rem;min-height:3em}
 .quiet{display:flex;align-items:center;gap:.7rem;margin-top:.7rem;flex-wrap:wrap}.quiet .sw button{padding:.4rem .8rem}.chips{display:flex;gap:.35rem}.chips button{width:2.3rem;height:2.3rem;padding:0;border-radius:50%;border:1.5px solid var(--line)}.chips [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
-.hex{width:5.6em;border:0;border-bottom:2px solid var(--line);background:none;font-size:1.5rem;font-weight:500;padding:.1rem 0;margin-top:.5rem}
+.hex{background:none;font-weight:500}
 .v{display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.94rem;min-height:1.6em;align-content:start;margin-top:.5rem}
 .txt{border:0;background:none;padding:.1rem 0;font-weight:500;text-decoration:underline;text-underline-offset:4px}
 .str{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center;font-size:.9rem;margin-top:.6rem}
@@ -42,23 +42,214 @@ h1{color:var(--ink);font:400 min(7.4vw,15svh,8rem)/.82 "Bagel Fat One",sans-seri
 .code{padding:3.5rem 2.2rem 4rem;background:var(--main);color:var(--on-main);display:grid;gap:1.2rem;min-width:0}.code>*{min-width:0}
 .code h2{font:400 clamp(2.4rem,4.5vw,4rem)/1 "Bagel Fat One",sans-serif}.code .r{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;justify-content:space-between}.code .l{justify-content:start}
 pre{color:var(--ink);margin:0;overflow:auto;background:var(--surface);border-radius:18px;padding:1.4rem;font:400 .9rem/1.65 ui-monospace,Menlo,Consolas,monospace;max-height:26rem}
-@media(max-width:820px){.pick{--d:min(142vw,84svh);display:flex;flex-direction:column;gap:0;min-height:0;padding:0 1.25rem 2.2rem}.side{display:contents}h1{padding-top:1.1rem;font-size:19vw;text-align:center;position:relative;z-index:2;pointer-events:none}h1 span{display:inline}
-.disc{order:2;align-self:start;margin:.4rem 0 1.4rem calc(50% - var(--d)/2)}.hbox{order:3;margin-bottom:1.4rem}.hsay{max-width:none;min-height:1.6em}.harm{justify-content:space-between;margin:0}.now{order:4}.disc text{font-size:25px}.now{max-width:none}.v{min-height:1.6em}
+@media(max-width:820px){.pick{display:flex;flex-direction:column}.side{display:contents}h1 span{display:inline}
+.disc{align-self:start;margin-left:calc(50% - var(--d)/2)}.hsay{min-height:1.6em}.harm{margin:0}
 .art{height:19rem}.langs{top:1rem;right:1.25rem}.trip{grid-template-columns:1fr;padding:1.4rem 1.25rem 3rem;gap:1.4rem}.trip .tick{order:0;margin-top:0}.code{padding:2.4rem 1.25rem 3rem}.code .sw{flex-wrap:wrap;border-radius:22px;width:auto}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* Main color first. The same picker is used when fine-tuning an individual role. */
+.pick{--d:min(79svh,100vw - 31rem,54rem);min-height:0;max-width:108rem;margin:auto;padding:1.5rem clamp(2rem,4.5vw,5rem);gap:2rem}
+.side{justify-content:center;gap:clamp(1.4rem,5svh,3.5rem);padding:1.75rem 0;min-width:0}
+h1{font-size:min(10.5vw,17svh,10.5rem);line-height:.84;letter-spacing:-.035em;color:var(--safe)}
+.lead{font-size:clamp(1.35rem,2vw,2rem);line-height:1.27;letter-spacing:-.035em;max-width:16em;text-wrap:balance;margin-top:1.5rem}
+.now{max-width:24rem;gap:.5rem;grid-template-columns:minmax(0,1fr)}
+.control-label,.seed-box,.actions,.tools,.caption,.gallery-links{display:flex;align-items:center;justify-content:space-between}
+.control-label{gap:1rem}
+#name{font-size:1.05rem;font-weight:500}
+#job{font-size:.92rem}
+#job,.v{display:none}
+.tuning #job{display:block}
+.tuning .v{display:flex;margin:0}
+.tuning .side{gap:1.25rem;padding-block:.5rem}
+.tuning .identity h1{font-size:min(6vw,10svh,6rem)}
+.tuning .identity h1 span{display:inline}
+.tuning .lead{display:none}
+#advanced{margin-top:.5rem}
+#advanced .quiet{margin-top:.4rem}
+#advanced .hbox{margin:0}
+#advanced .hsay{font-size:.92rem;max-width:none}
+#advanced .harm{justify-content:space-between}
+.seed-box{padding:.52rem .85rem .52rem .6rem;background:var(--surface);border-radius:1.2rem;color:var(--ink);gap:1rem;box-shadow:0 0 0 1px color-mix(in srgb,var(--safe) 15%,transparent)}
+.seed-box:focus-within{box-shadow:0 0 0 2px var(--safe)}
+.hex{min-width:0;flex:1;border:0;margin:0;padding:0;outline:none;font-size:1.6rem;letter-spacing:.01em;text-transform:uppercase}
+#picker{appearance:none;padding:0;overflow:hidden;width:3.15rem;height:3.15rem;border-radius:.85rem;border:0;background:none;cursor:pointer}
+#picker::-webkit-color-swatch-wrapper{padding:0}
+#picker::-webkit-color-swatch{border-radius:.85rem;border:1px solid #8883}
+#picker::-moz-color-swatch{border-radius:.85rem;border:1px solid #8883}
+#hex-error:empty{display:none}
+#hex-error{font-size:.88rem}
+.str{margin-top:.25rem}
+.gallery button,#tune,#copy-hex,.actions button{border:0;padding:0;background:none;display:inline-flex;gap:.45rem;justify-content:center;align-items:center;font-weight:500}
+.gallery button svg,.now button:not([data-h]) svg{display:block;width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.gallery button:active,.now button:active{transform:scale(.97)}
+#copy-hex{width:2.6rem;height:2.6rem;border-radius:50%}
+#copy-hex:hover{background:var(--page)}
+#copy-hex svg{width:1.5rem;height:1.5rem}
+#tune{font-size:.92rem;min-height:2.25rem}
+#tune:hover,#see-theme:hover,.gallery-links button:hover{text-decoration:underline;text-underline-offset:4px}
+.actions{margin-top:1.1rem;font-size:.98rem;justify-content:start;gap:1.65rem;flex-wrap:wrap}
+#see{background:var(--safe);color:var(--page);border-radius:2rem;min-height:3.4rem;padding:.85rem 1.4rem;gap:1rem}
+#see-theme{min-height:2.7rem}
+#see:hover svg{transform:translateY(2px)}
+#brand,#headline,#sample{outline:none}
+#headline{scroll-margin-top:1.6rem}
+.gallery{--paper:var(--page);--text:var(--safe);--faint:color-mix(in srgb,var(--safe) 8%,var(--page));--edge:color-mix(in srgb,var(--safe) 17%,var(--page));max-width:108rem;margin:auto;padding:0 clamp(2rem,4.5vw,5rem) 3rem;color:var(--safe);scroll-margin-top:1rem}
+#headline{font:400 clamp(2.2rem,4vw,4.4rem)/1.12 "Bagel Fat One",sans-serif;letter-spacing:-.02em}
+.tools{border-top:1px solid var(--edge);padding-top:2rem;gap:1rem;flex-wrap:wrap;padding-bottom:1.6rem}
+#filters,#views{display:flex;align-items:center}
+#filters{gap:.5rem;margin-bottom:1.2rem}
+#filters button{font-size:.94rem;border-radius:2rem;padding:.55rem 1.15rem;border:1px solid var(--edge)}
+#filters button:hover,#views button:hover,.caption button:hover{background:var(--faint)}
+#filters [aria-pressed=true],#filters [aria-pressed=true]:hover{color:var(--paper);background:var(--text);border-color:var(--text)}
+#views{padding:.25rem;background:var(--faint);border-radius:2rem}
+#views button{border-radius:2rem;padding:.4rem .85rem;font-size:.9rem;gap:.35rem}
+#views [aria-pressed=true],#views [aria-pressed=true]:hover{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #33291520}
+#views [aria-pressed=false]:hover{background:#ffffff29}
+.gallery-links{margin-top:2rem;gap:1rem;flex-wrap:wrap}
+.gallery-links button{font-size:.94rem;padding:.5rem 0}
+#toast{--text:var(--safe);--paper:var(--page)}
+.caption button[aria-pressed=true]{background:var(--safe);color:var(--page)}
+.caption button[aria-pressed=true]:hover{background:var(--safe)}
+
+#collection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(1rem,1.9vw,2.1rem)}
+.print{display:block;aspect-ratio:480/270;overflow:hidden;background:var(--a);border-radius:1.15rem 1.15rem 0 0}
+.print>svg{width:100%;height:100%;display:block}
+.inks.bands{border-radius:1.15rem}
+.inks.bands button{align-items:flex-end;padding-top:calc(225% + 1.05rem)}
+.print.type{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;background:var(--ground);color:var(--letters);container-type:inline-size}
+.print.type strong{font:400 11cqw/1 "Bagel Fat One",sans-serif;letter-spacing:-.02em}
+.print.type span{font-size:clamp(.82rem,3.5cqw,1.1rem);font-weight:500}
+.print.type button{font-size:.85rem;text-decoration:underline;text-underline-offset:3px;padding:.25rem .5rem}
+.inks{display:grid;grid-template-columns:repeat(4,1fr);direction:ltr;overflow:hidden;border-radius:0 0 1.15rem 1.15rem}
+.inks button{position:relative;min-width:0;font-size:clamp(.75rem,1vw,1rem);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.01em;padding:1.05rem 0;line-height:1.3}
+.inks button:hover,.inks button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.inks button:active{transform:none}
+.caption{padding-top:.7rem;gap:.25rem}
+.caption h3{font-size:clamp(1.1rem,1.4vw,1.5rem);letter-spacing:-.025em;line-height:1.25;flex:1}
+.caption button{font-size:.92rem;min-height:2.55rem;padding:.45rem .7rem;border-radius:2rem;gap:.35rem}
+.caption button:last-child{border:1px solid var(--edge);padding-inline:1rem .8rem}
+.caption button svg{width:1.15rem;height:1.15rem}
+#toast:not(:empty){position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:3;background:var(--text);color:var(--paper);border-radius:1.5rem;padding:.7rem 1.4rem;width:max-content;max-width:90%;box-shadow:0 4px 24px #3126181f;font-size:.95rem}
+#toast input{color:var(--text);background:var(--paper);display:block;width:100%;direction:ltr}
+@media(prefers-reduced-motion:no-preference){
+  .gallery button,.actions button,#copy-hex,#see svg{transition:transform .18s ease,background-color .18s,color .18s}
+}
+@media(max-width:1080px){
+  .pick{--d:min(74svh,100vw - 25rem);padding-inline:2rem;gap:1.4rem}
+  .side{gap:1.8rem}
+  .actions{gap:1rem;font-size:.9rem}
+  #see{padding-inline:1rem;gap:.6rem}
+  #collection{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inks button{font-size:.88rem}
+}
+@media(max-width:820px){
+  .pick{--d:min(98vw,max(20rem,51svh),34rem);padding:1.2rem 1.25rem 2.3rem;gap:0}
+  .identity{text-align:center}
+  h1,.tuning .identity h1{font-size:min(17.5vw,5.7rem);padding-top:0;letter-spacing:-.025em}
+  .lead{font-size:clamp(1.1rem,4.5vw,1.4rem);margin:1rem auto .3rem}
+  .disc{order:2;margin-block:.5rem .75rem}
+  .disc text{font-size:27px}
+  .now{order:3;max-width:27rem;width:100%;align-self:center;gap:.35rem}
+  .actions{justify-content:space-between;margin-top:.6rem;font-size:.93rem}
+  #see{min-height:3rem}
+  .seed-box{padding-block:.4rem}
+  #picker{width:2.65rem;height:2.65rem}
+  .hex{font-size:1.4rem}
+  .gallery{padding:0 1.25rem 2rem}
+  .tools{padding-top:1.5rem;padding-bottom:1.3rem}
+  .inks button{font-size:.78rem}
+  #filters button{padding:.5rem .85rem}
+  .caption button{padding-inline:.5rem}
+  .caption button:last-child{padding-inline:.65rem}
+}
+@media(max-width:740px){
+  #collection{grid-template-columns:minmax(0,1fr);row-gap:1.6rem}
+  .gallery{max-width:36rem}
+  #filters,#views{width:100%;justify-content:space-between}
+  #filters{gap:.3rem}
+  #filters button,#views button{font-size:.87rem;flex:auto;padding:.5rem .3rem}
+  .tools{gap:.9rem;padding-bottom:1rem}
+  #headline{font-size:clamp(1.8rem,8.6vw,2.8rem)}
+  .inks button{font-size:clamp(.72rem,3.5vw,.98rem);padding:.95rem 0}
+  .caption h3{font-size:1.23rem}
+  .caption button:last-child{padding-inline:.8rem}
+  .caption{padding-top:.5rem}
+  .gallery-links{justify-content:center;gap:.3rem}
+}
+@media(max-width:365px){
+  .actions{gap:.45rem;font-size:.83rem}
+  #see{padding-inline:.9rem}
+  .caption h3{font-size:1rem}
+  .caption button{font-size:.82rem}
+  .caption button:last-child{padding-inline:.5rem}
+}
+
 </style></head><body>
-<main><section class="pick" aria-label="Choose your colours">
-<div class="side"><div><h1><span>Hue&rsquo;s</span> <span>Who</span></h1></div>
-<div class="hbox"><div class="harm" role="group" aria-label="Harmony" id="harm"></div><p class="hname" id="hname"></p><p class="hsay" id="hsay"></p></div>
-<div class="now"><h2 id="name"></h2><p class="job" id="job"></p><label class="sr" for="hex">Colour code</label><input class="hex" id="hex" maxlength="7" spellcheck="false" autocomplete="off">
+<main>
+<div id="editor">
+<section class="pick" aria-label="Choose your main color">
+<div class="side">
+<div class="identity">
+  <h1 id="brand" tabindex="-1"><span>Hue&rsquo;s</span> <span>Who</span></h1>
+  <p class="lead">It all starts with the main color you choose.</p>
+</div>
+<div class="now">
+  <div class="control-label"><label id="name" for="hex">Main color</label>
+    <button id="tune" aria-expanded="false" aria-controls="advanced">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+      <span>Fine-tune</span>
+    </button>
+  </div>
+  <p id="job"></p>
+  <div class="seed-box">
+    <input type="color" id="picker" aria-label="Choose main color">
+    <input class="hex" id="hex" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="hex-error" dir="ltr">
+    <button id="copy-hex" title="Copy hex code" aria-label="Copy hex code">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
+    </button>
+  </div>
+  <span role="alert" id="hex-error"></span>
 <div class="v"><span id="verdict" role="status"></span><button class="txt" id="fix">Fix it</button><button class="txt" id="back">Put it back</button></div>
 <div class="str"><span aria-hidden="true">Soft</span><input type="range" id="str" min="0" max="100" aria-label="Strength, from soft to vivid"><span aria-hidden="true">Vivid</span></div>
-<div class="quiet"><div class="sw modes" role="group" aria-label="Theme" id="modes"><button data-m="light">Light</button><button data-m="dark">Dark</button></div><div class="sw" role="group" aria-label="Your change applies to" id="scope"><button data-o="both">Both</button><button data-o="dark">Dark only</button></div><div class="chips" role="group" aria-label="Page and text colours" id="chips"></div></div></div></div>
+<div id="advanced" hidden>
+<div class="hbox"><div class="harm" role="group" aria-label="Harmony" id="harm"></div><p class="hname" id="hname"></p><p class="hsay" id="hsay"></p></div>
+<div class="quiet"><div class="sw modes" role="group" aria-label="Theme" id="modes"><button data-m="light">Light</button><button data-m="dark">Dark</button></div><div class="sw" role="group" aria-label="Your change applies to" id="scope"><button data-o="both">Both</button><button data-o="dark">Dark only</button></div><div class="chips" role="group" aria-label="Page and text colors" id="chips"></div></div>
+</div>
+<div class="actions">
+  <button id="see">See combinations <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
+  <button id="see-theme">View theme</button>
+</div>
+</div>
+</div>
 <div class="disc" id="disc"><svg viewBox="0 0 1000 1000" id="rings" aria-hidden="true"></svg>
-<fieldset class="sr" id="roles"><legend>Which colour the wheel changes</legend></fieldset>
+<fieldset class="sr" id="roles"><legend>Which color the wheel changes</legend></fieldset>
 <div class="wheel" id="wheel"><canvas id="cv" aria-hidden="true"></canvas><label class="sr">Hue<input type="range" id="hue" min="0" max="359"></label><label class="sr">Depth, from pale to dark<input type="range" id="deep" min="0" max="100"></label></div></div></section>
-<section aria-label="Your theme in use" style="position:relative"><div class="sw langs" role="group" aria-label="Sample language" id="langs"><button data-l="en" aria-label="English">EN</button><button data-l="ar" lang="ar" aria-label="العربية">ع</button></div><div class="scene" id="scene"></div></section>
-<section class="code"><div class="r"><h2>Take it home</h2><div class="sw" role="group" aria-label="Format" id="fmts"><button data-f="css">CSS</button><button data-f="tailwind">Tailwind 4</button><button data-f="shadcn">shadcn/ui</button><button data-f="json">JSON</button></div></div><pre id="out" tabindex="0" aria-label="Theme code"></pre><div class="r l"><button class="get" id="copy">Copy</button><button class="txt" id="down">Download</button><button class="txt" id="share">Copy a link to this theme</button><span id="said" role="status"></span></div></section></main>
+<section class="gallery" id="gallery" aria-labelledby="headline">
+  <div class="tools">
+    <h2 id="headline" tabindex="-1">Your combinations</h2>
+    <div role="group" aria-label="Preview" id="views">
+      <button data-view="artwork" title="Illustrations"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="15" cy="9" r="1.5"/><path d="m3 16 5-5 9 9m-3-3 4-4 3 3"/></svg>Art</button>
+      <button data-view="bands" title="Color swatches"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m6-16v16"/></svg>Swatches</button>
+      <button data-view="type" title="Text and background contrast"><svg viewBox="0 0 24 24"><path d="M3 8V5h13v3m-6.5-3v14M7 19h5m2-6v-2h7v2m-3.5-2v8M16 19h3"/></svg>Text</button>
+    </div>
+
+  </div>
+    <div role="group" aria-label="Filter combinations" id="filters" hidden>
+      <button data-tag="all" aria-pressed="true">All</button>
+      <button data-tag="warm">Warm</button>
+      <button data-tag="cool">Cool</button>
+      <button data-tag="soft">Soft</button>
+      <button data-tag="bold">Bold</button>
+    </div>
+
+  <div id="collection"></div>
+  <div class="gallery-links">
+    <button id="choose">↑ Change main color</button>
+    <button id="library">Browse 12 ready-made palettes</button>
+  </div>
+</section>
+<div id="toast" role="status"></div>
+<section id="sample" tabindex="-1" aria-label="Your theme in use" style="position:relative"><div class="sw langs" role="group" aria-label="Sample language" id="langs"><button data-l="en" aria-label="English">EN</button><button data-l="ar" lang="ar" aria-label="العربية">ع</button></div><div class="scene" id="scene"></div></section>
+<section class="code"><div class="r"><h2>Take it home</h2><div class="sw" role="group" aria-label="Format" id="fmts"><button data-f="css">CSS</button><button data-f="tailwind">Tailwind 4</button><button data-f="shadcn">shadcn/ui</button><button data-f="json">JSON</button></div></div><pre id="out" tabindex="0" aria-label="Theme code"></pre><div class="r l"><button class="get" id="copy">Copy</button><button class="txt" id="down">Download</button><button class="txt" id="share">Copy a link to this theme</button><span id="said" role="status"></span></div></section></div></main>
 <script>const HEX=/^#[0-9A-F]{6}$/;
 const norm=v=>{v=String(v).trim().replace(/^#?/,'#').toUpperCase();if(/^#[0-9A-F]{3}$/.test(v))v='#'+[...v.slice(1)].map(c=>c+c).join('');return HEX.test(v)?v:null};
 const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4,gam=c=>c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055;
@@ -93,11 +284,11 @@ const COLOURS=['main','support','accent','extra'],NEUTRALS=['page','surface','in
 const pale=t=>t<.35?.55:.22,deep=t=>t>.72?.45:.86,same=t=>t,mid=t=>t<.35?.7:t>.72?.62:t>.54?.42:.7;
 const HARMONIES={
 complementary:{say:'Two opposites, light and dark. The most contrast.',at:{support:[0,deep],accent:[180,same],extra:[0,pale]},line:['support','accent']},
-monochromatic:{say:'One colour at four depths. The calmest.',at:{support:[0,deep],accent:[0,mid],extra:[0,pale]},line:['support','extra']},
-analogous:{say:'Neighbours on the wheel. Easy on the eye.',at:{support:[-32,same],accent:[32,same],extra:[0,pale]},line:['support','main','accent']},
+monochromatic:{say:'One color at four depths. The calmest.',at:{support:[0,deep],accent:[0,mid],extra:[0,pale]},line:['support','extra']},
+analogous:{say:'Neighbors on the wheel. Easy on the eye.',at:{support:[-32,same],accent:[32,same],extra:[0,pale]},line:['support','main','accent']},
 split:{say:'The two either side of the opposite. Lively, not harsh.',at:{support:[150,same],accent:[210,same],extra:[0,pale]},line:['main','support','accent','main']},
 triadic:{say:'Three, evenly spaced. Playful and balanced.',at:{support:[240,same],accent:[120,same],extra:[0,pale]},line:['main','support','accent','main']},
-tetradic:{say:'Two pairs of opposites. The most colourful.',at:{support:[60,same],accent:[180,same],extra:[240,same]},line:['main','support','accent','extra','main']}};
+tetradic:{say:'Two pairs of opposites. The most colorful.',at:{support:[60,same],accent:[180,same],extra:[240,same]},line:['main','support','accent','extra','main']}};
 const partner=(b,harm,r)=>{const[d,f]=HARMONIES[harm].at[r];return{H:hueAt(angOf(b.H)+d/360*TAU),t:f(b.t),f:b.f}};
 const RULES={ink:[7,['page','surface']],muted:[4.5,['page','surface']],line:[3,['page','surface']]};
 const worst=(p,r,h=p[r])=>Math.min(...RULES[r][1].map(b=>ratio(h,p[b])));
@@ -128,17 +319,162 @@ const save=s=>[s.seed.slice(1),s.harm,...Object.entries(s.edits).flatMap(([m,e])
 function load(t){const[a,h,...e]=String(t).replace(/^#/,'').split(','),seed=norm(a);if(!seed)return null;const s=fresh(seed,Object.hasOwn(HARMONIES,h)?h:undefined);
 for(const x of e){const[m,r,v]=x.split('.');if((m==='all'?COLOURS.slice(1):m==='light'?NEUTRALS:m==='dark'?ROLES:[]).includes(r)&&norm(v))s.edits[m][r]=norm(v)}return s}
 
+/* Harmony, starting angle for greys, maximum chroma, and an OKLCH ramp.
+   The seed takes the nearest slot so no companion disappears into it. */
+const MATCHES=[
+  ['monochromatic',  0,.14,[.27,.48,.72,.95]],
+  ['analogous',    157,.11,[.29,.52,.71,.92]],
+  ['complementary',240,.18,[.25,.51,.73,.94]],
+  ['split',         44,.15,[.28,.47,.75,.95]],
+  ['triadic',      347,.17,[.26,.50,.70,.93]],
+  ['tetradic',     210,.19,[.24,.48,.69,.91]]
+];
+function matchesFor(seed){
+  const {L,C,H}=lch(seed);
+  return MATCHES.map(([harm,angle,limit,ramp])=>{
+    const tonal=harm==='monochromatic';
+    const start=!tonal&&C<.02?angle*TAU/360:angOf(H);
+    const strength=Math.min(limit,tonal?C:.105+.45*C);
+    const nearest=ramp.reduce((x,y)=>Math.abs(x-L)<Math.abs(y-L)?x:y);
+    const tones=ramp.filter(t=>t!==nearest);
+    const partners=COLOURS.slice(1).map((role,i)=>{
+      const hue=hueAt(start+HARMONIES[harm].at[role][0]*TAU/360);
+      const chroma=strength*[.63,1,.36][i];
+      return hex(tones[i],Math.min(chroma,.87*maxC(tones[i],hue)),hue);
+    });
+    return {harm,colours:[seed,...partners]};
+  });
+}
+
+// Main, support, accent, extra. The same four inks go to the print and the wheel.
+const COLLECTION = [
+  ['High tide',     'cool bold', '#2456D7', '#122457', '#FF5C35', '#FFF0CB'],
+  ['Pomelo',        'warm bold', '#FFB1C4', '#9E163A', '#FF5926', '#FFECAC'],
+  ['Palm house',    'cool soft', '#E0EAA9', '#124837', '#FFA829', '#67A477'],
+  ['Terracotta',    'warm',      '#C45438', '#62261F', '#FFAC40', '#FFE0AB'],
+  ['Night garden',  'cool bold', '#B7A5FA', '#28174C', '#EAFA6F', '#6444BF'],
+  ['Salt flats',    'soft cool', '#B7DCD5', '#205260', '#F68A67', '#FAEDD5'],
+  ['Wild fig',      'warm soft', '#E4AAB2', '#521932', '#FC7951', '#FFE2CD'],
+  ['Poolside',      'cool',      '#62D6DF', '#183B81', '#FF7052', '#F6F3DB'],
+  ['Buttercup',     'warm bold', '#FFCE35', '#2D241B', '#FF622E', '#FFF7D8'],
+  ['Blue hour',     'cool soft', '#90AED3', '#203457', '#FFDB99', '#D8D7EE'],
+  ['Café au lait',  'warm soft', '#D9B694', '#49312C', '#AE5434', '#FFF0D7'],
+  ['Watermelon',    'bold',      '#F96985', '#17382D', '#CBF562', '#FCE7BE']
+].map(([name, tags, ...colours]) => ({name, tags: tags.split(' '), colours, harm: 'tetradic'}));
+
+function typePair(colours) {
+  const sorted = [...colours].sort((a, b) => lum(a) - lum(b));
+  const ink = sorted[0], paper = sorted.at(-1);
+  return {ink, paper, contrast: ratio(ink, paper)};
+}
+
+// Store the actual swatches in the existing URL format. Shared themes need no catalogue.
+function fromCombination({colours, harm}) {
+  const [main, support, accent, extra] = colours;
+  const state = fresh(main, harm);
+  state.edits.all = {support, accent, extra};
+  return state;
+}
+
+const matchNames = ['Tonal', 'Neighbors', 'Opposites', 'Split', 'Triad', 'Quartet'];
+const suggestions = seed => matchesFor(seed).map((set,i)=>({...set,name:matchNames[i]}));
+
+// Restore a recognisable starting point on shared links without adding new URL fields.
+function originalCombination(state) {
+  if (Object.keys(state.edits.all).length !== 3) return null;
+  const initial = source(state);
+  const same = item => item.harm === state.harm && isCurrent(item, initial);
+  return COLLECTION.find(same) || suggestions(state.seed).find(same) || null;
+}
+
+// Rebuild the four colors together, preserving deliberate page and text edits.
+// The dark versions need to follow the new palette too.
+function applyCombination(state, item) {
+  const next = fromCombination(item);
+  state.seed = next.seed;
+  state.harm = next.harm;
+  state.edits.all = next.edits.all;
+  for (const role of COLOURS) delete state.edits.dark[role];
+}
+
+function isCurrent(item, colors) {
+  return COLOURS.every((role,i) => colors[role] === item.colours[i]);
+}
+
+// Four-colour screen prints. Every shape gets its ink from the swatches below it.
+function printArt(index) {
+  const path = (fill,d) => `<path fill="var(--${fill})" d="${d}"/>`;
+  const disc = (fill,x,y,r) => `<circle fill="var(--${fill})" cx="${x}" cy="${y}" r="${r}"/>`;
+  const repeat = (n,make) => Array.from({length:n},(_,i)=>make(i)).join('');
+  const rotate = (x,y,degrees,shape) => `<g transform="translate(${x} ${y}) rotate(${degrees})">${shape}</g>`;
+  const petals = (fill,n,rx,ry) => repeat(n,i =>
+    `<ellipse fill="var(--${fill})" rx="${rx}" ry="${ry}" cy="-${ry}" transform="rotate(${360*i/n})"/>`);
+  const prints = [
+    // Two sails, with the setting sun behind the mast.
+    () => disc('c',293,103,85)
+      + path('b','M0 162Q100 141 209 166T480 153V270H0Z')
+      + path('d','M219 22C176 88 137 116 91 153L219 153ZM232 63L232 153H319Q264 120 232 63Z')
+      + path('c','M83 165H336L308 184H113Z')
+      + path('a','M0 189Q55 171 175 197T480 186V270H0Z')
+      + path('d','M296 197h110l-118 8zM250 218h105l-80 6zM173 239h126l-118 7z')
+      + path('b','M0 215Q116 258 245 250T480 210V270H0Z'),
+    // Citrus, cut on a diagonal.
+    () => path('b','M158 111Q30 129 -18 16Q131 -3 158 111ZM268 177Q407 132 493 235Q346 291 268 177Z')
+      + disc('c',129,233,119) + disc('d',129,233,102)
+      + rotate(129,233,13,repeat(9,i=>rotate(0,0,i*40,path('c','M0 -9L-28 -86Q0 -96 28 -86Z'))))
+      + disc('b',318,40,132) + disc('d',318,40,117)
+      + rotate(318,40,8,repeat(9,i=>rotate(0,0,i*40,path('c','M0 -9L-32 -99Q0 -111 32 -99Z')))),
+    // A pair of palms.
+    () => disc('c',248,104,74)
+      + rotate(-47,314,35,path('d','M-7 0Q-6 -180 0 -380L6 0Z') + repeat(7,i=>
+        path('d',`M1 -${44*i}q-70 -23 -109 -123q75 45 109 123M-1 -${44*i}q65 1 136 -80q-88 14 -136 80`)))
+      + rotate(537,313,-31,path('b','M-6 0Q-6 -205 0 -391L7 0Z') + repeat(8,i=>
+        path('b',`M1 -${46*i}q-79 3 -149 -86q107 26 149 86M-1 -${46*i}q77 -23 99 -125q-75 55 -99 125`))),
+    // Sunlit stairs.
+    () => disc('c',338,67,45) + path('d','M0 0H198V270H0Z')
+      + path('b','M38 270V134a61 61 0 0 1 122 0V270Z')
+      + path('d','M160 270v-26h45v-26h45v-26h45v-26h45v-26h45v-26h45V88h50v182Z')
+      + path('b','M430 114l50 -26v182H220Z'),
+    () => rotate(242,135,15,petals('b',12,39,99) + petals('d',12,21,70) + petals('c',12,10,42) + disc('b',0,0,32)),
+    () => disc('d',175,98,74)
+      + path('b','M0 164L105 79L255 177L405 49L480 92V270H0Z')
+      + path('c','M0 135L124 174L239 128L400 179L480 159V270H0Z')
+      + path('d','M0 156L141 186L344 147L480 186V270H0Z')
+      + path('a','M0 193L480 174V270H0Z') + path('b','M0 202L276 217L63 218L480 249V270H0Z'),
+    () => repeat(3,i=>rotate(i*183+52,135,i*48+12,
+      petals('b',6,44,67) + petals('c',6,26,46) + disc('d',0,0,28))),
+    () => disc('c',240,134,109) + path('b','M0 135H480V270H0Z')
+      + repeat(5,i=>path(i%2?'d':'a',`M0 ${120+34*i}q30 29 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0v18q-30 -29 -60 0t-60 0t-60 0t-60 0t-60 0t-60 0t-60 0t-60 0Z`)),
+    () => repeat(3,i=>rotate(86+154*i,135,i%2?180:0,
+      path('b','M-5 145V30H5V145ZM0 119Q-63 118 -67 50Q-5 56 0 119ZM0 93Q63 92 67 24Q5 30 0 93Z')
+      + rotate(0,-44,0,petals(i%2?'c':'d',8,23,40)+disc('b',0,0,30)))),
+    () => disc('c',281,81,50) + disc('a',304,60,45)
+      + repeat(6,i=>disc('d',[12,94,173,253,348,442][i],[189,235,258,258,215,181][i],94))
+      + repeat(6,i=>disc('b',i*100,[222,258,288,269,264,226][i],90)),
+    () => path('b','M0 135a135 135 0 0 1 270 0v135H0Z')
+      + path('c','M270 0h210v270H270Z') + disc('b',354,141,62) + disc('c',354,141,40)
+      + path('d','M94 96H339V154A122 104 0 0 1 94 154Z')
+      + path('d','M162 82Q119 68 159 28Q147 61 162 82M205 82Q151 62 208 6Q187 50 205 82M248 82Q205 68 245 28Q230 61 248 82'),
+    () => rotate(229,37,-16,disc('b',0,0,216)+disc('c',0,0,191)+disc('a',0,0,160)
+      + repeat(9,i=>rotate(0,0,-77+i*19,path('b','M0 90Q-20 130 0 130Q20 130 0 90Z')))
+      + path('d','M-300 -206H300V0H-300Z'))
+  ];
+  return `<svg viewBox="0 0 480 270" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${prints[index]()}</svg>`;
+}
+
 const $=i=>document.getElementById(i),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const INFO={main:['Main','Your colour. It leads, and the rest is worked out from it.'],support:['Support','Backs up the main colour in big shapes.'],accent:['Accent','For buttons and anything that should stand out.'],extra:['Extra','For tags, highlights and small touches.'],page:['Page','The background of the page.'],surface:['Surface','Cards and menus sit on this.'],ink:['Ink','Headings and body text.'],muted:['Muted','Text that can wait.'],line:['Line','The edges of boxes and fields.']};
+const INFO={main:['Main','Changing the main color updates the whole palette.'],support:['Support','Backs up the main color in big shapes.'],accent:['Accent','For buttons and anything that should stand out.'],extra:['Extra','For tags, highlights and small touches.'],page:['Page','The background of the page.'],surface:['Surface','Cards and menus sit on this.'],ink:['Ink','Headings and body text.'],muted:['Muted','Text that can wait.'],line:['Line','The edges of boxes and fields.']};
 /* Rings from the wheel outward, and how wide each is. The main colour also fills the middle. */
 const WIDE={main:56,support:70,accent:56,extra:44};
 const TXT={en:['ltr','Cross the creek','Boats leave every ten minutes until midnight.','From','Al Ras','To','Deira','Your name','Book a seat'],ar:['rtl','اعبر الخور','تنطلق القوارب كل عشر دقائق حتى منتصف الليل.','من','الراس','إلى','ديرة','اسمك','احجز مقعدًا']};
 const START=.75; // first theme is calmer than full strength
-let s=load(location.hash),shared=!!s,mode=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',lang='en',fmt='css',role='main',scope='both';
+const startColor=colourAt({H:locate('#F2A51E').H,t:RING-.02,f:START});
+let s=fresh(startColor),mode='light',lang='en',fmt='css',role='main',scope='both';
 /* True while one of the four colours is being changed for dark alone. */
 const solo=()=>mode==='dark'&&scope==='dark'&&!!WIDE[role],bag=()=>WIDE[role]&&!solo()?s.edits.all:s.edits[mode];
-s=s||fresh(colourAt({H:locate('#F2A51E').H,t:RING-.02,f:START}));
-let pos=locate(s.seed);
+let pos=locate(s.seed),original=null;
+const currentHex=()=>WIDE[role]&&!solo()?src[role]:shown[role];
+const initialColour=()=>!solo() && original?.colours[COLOURS.indexOf(role)];
 const N=950,GOLD=Math.PI*(3-Math.sqrt(5)),dots=Array.from({length:N},(_,i)=>{const t=Math.sqrt((i+.5)/N),A=(i*GOLD)%TAU,H=hueAt(A),L=LofT(t,H);return{t,H,L,x:t*Math.cos(A),y:t*Math.sin(A),m:maxC(L,H),s:0,c:''}});
 
 /* Rings. Drawn outermost first so each covers the middle of the one before. */
@@ -168,7 +504,8 @@ const home=(r,p=shown)=>mode==='dark'&&scope==='dark'?locate(p[r],pos):r==='main
 const spot=r=>r===role?pos:home(r);
 const hand={};
 function frame(now){run=0;const dt=Math.min(60,now-last||16);last=now;const k=calm?1:1-Math.exp(-dt/70);let busy=rings(k,dt);
-if(paintF!==pos.f){paintF=pos.f;for(const d of dots)d.c=hex(d.L,pos.f*d.m,d.H)}
+const strength=pos.f<.01?START:pos.f;
+if(paintF!==strength){paintF=strength;for(const d of dots)d.c=hex(d.L,strength*d.m,d.H)}
 g.clearRect(0,0,S,S);const[px,py]=flat(pos),base=R/Math.sqrt(N)*.93;
 dots.forEach((d,i)=>{const q=(d.x-px)**2+(d.y-py)**2;let to=.76+.38*Math.exp(-q/.075);if(lens){const z=(d.x-lens[0])**2+(d.y-lens[1])**2;to+=.25*Math.exp(-z/.012)}
 if(!calm&&now-born<1500){const a=Math.min(1,Math.max(0,(now-born-i/N*650)/420));to*=1-(1-a)**4;busy=true}
@@ -196,44 +533,319 @@ function scene(){const t=TXT[lang],e=$('scene');e.dir=t[0];e.lang=lang;e.innerHT
 
 function draw(){const p=shown=theme(s,mode),st=root.style;src=source(s);for(const r of COLOURS){const[a,b]=el[r].t.querySelectorAll('tspan');el[r].t.style.fill=p['on-'+r];st.setProperty('--on-'+r,p['on-'+r]);a.textContent=INFO[r][0];b.textContent=p[r];el[r].t.style.fontWeight=r===role?700:'';el[r].t.style.textDecoration=r===role?'underline':''}
 st.setProperty('--safe',best(p.page));st.setProperty('--shade',mode==='dark'?'#000':p.ink);st.colorScheme=mode;$('scope').hidden=mode!=='dark'||!WIDE[role];
-$('hname').textContent=s.harm[0].toUpperCase()+s.harm.slice(1);$('hsay').textContent=HARMONIES[s.harm].say;
-const h=WIDE[role]&&!solo()?src[role]:p[role],L=LofT(pos.t,pos.H),m=maxC(L,pos.H);st.setProperty('--now',h);[0,.5,1].forEach((f,i)=>st.setProperty('--g'+i,hex(L,f*m,pos.H)));
-if(document.activeElement!==$('hex'))$('hex').value=h;$('name').textContent=INFO[role][0];$('job').textContent=INFO[role][1];
+const generated=original&&!original.tags&&isCurrent(original,src);
+const custom=!generated&&Object.keys(s.edits.all).length===3;
+const initial=initialColour();
+$('hname').textContent=custom?(original?.tags&&isCurrent(original,src)?original.name:'Custom combination'):s.harm[0].toUpperCase()+s.harm.slice(1);
+$('hsay').textContent=custom?'Choose a harmony or change the main color to generate new partners.':HARMONIES[s.harm].say;
+const h=currentHex(),L=LofT(pos.t,pos.H),m=maxC(L,pos.H);
+st.setProperty('--now',h);
+[0,.5,1].forEach((f,i)=>st.setProperty('--g'+i,hex(L,f*m,pos.H)));
+if(document.activeElement!==$('hex'))$('hex').value=h;
+if($('picker').value.toUpperCase()!==h)$('picker').value=h;
+const label=role==='main'?'Main color':INFO[role][0];
+$('name').textContent=label;
+$('picker').setAttribute('aria-label','Choose '+label.toLowerCase());
+$('job').textContent=INFO[role][1];
 const ok=passes(p,role),x=RULES[role]?(Math.floor(worst(p,role)*10)/10).toFixed(1)+' to 1':'',own=bag(),mine=s.edits.dark[role];
-$('verdict').textContent=x?!ok?`${x}. ${worst(p,role)>=4.5?'Readable, but we aim for':'Too faint. It needs'} ${RULES[role][0]} to 1.`:`${x}. ${role==='line'?'Easy to see.':'Easy to read.'}`:solo()&&!(role==='accent'&&Math.min(apart(h,p.page),apart(h,p.surface))<.1)?mine?'Set by you, for dark only.':`Worked out from ${src[role]}. Change it here for dark only.`:!solo()&&WIDE[role]&&mode==='dark'?mine?`Dark keeps its own ${mine}, set by you.`:`Becomes ${p[role]} in dark, ${role==='accent'?'lighter so it stands out.':'deeper so it does not glare.'}`:role==='main'?lch(h).C<.02&&s.harm!=='monochromatic'?'A grey has no opposites. Pick something stronger.':'Turn the wheel. The shape turns with it.':role==='accent'&&Math.min(apart(h,p.page),apart(h,p.surface))<.1?'Close to the page colour. Give buttons a border.':own[role]?'Changed by you.':role==='page'||role==='surface'?'A trace of your main colour.':'Worked out from your main colour.';
-$('fix').hidden=ok;$('back').hidden=!own[role];$('out').textContent=EXPORTS[fmt](theme(s,'light'),theme(s,'dark'));
+$('verdict').textContent=x?!ok?`${x}. ${worst(p,role)>=4.5?'Readable, but we aim for':'Too faint. It needs'} ${RULES[role][0]} to 1.`:`${x}. ${role==='line'?'Easy to see.':'Easy to read.'}`:solo()&&!(role==='accent'&&Math.min(apart(h,p.page),apart(h,p.surface))<.1)?mine?'Set by you, for dark only.':`Worked out from ${src[role]}. Change it here for dark only.`:!solo()&&WIDE[role]&&mode==='dark'?mine?`Dark keeps its own ${mine}, set by you.`:`Becomes ${p[role]} in dark, ${role==='accent'?'lighter so it stands out.':'deeper so it does not glare.'}`:role==='main'?'Drag the large dot or enter a hex code.':role==='accent'&&Math.min(apart(h,p.page),apart(h,p.surface))<.1?'Close to the page color. Give buttons a border.':initial===h?'From '+original.name+'.':own[role]?'Changed by you.':role==='page'||role==='surface'?'A trace of your main color.':'Worked out from your main color.';
+$('fix').hidden=ok;$('back').hidden=initial?h===initial:!own[role];$('out').textContent=EXPORTS[fmt](theme(s,'light'),theme(s,'dark'));
 $('hue').value=Math.round(angOf(pos.H)/TAU*360)%360;$('deep').value=Math.round(pos.t*100);$('str').value=Math.round(pos.f*100);for(const i of['hue','deep','str'])$(i).setAttribute('aria-valuetext',`${$(i).value}, ${h}`);
 for(const i of document.querySelectorAll('[name=role]'))i.checked=i.value===role;
-for(const[i,k,v]of[['modes','m',mode],['langs','l',lang],['fmts','f',fmt],['harm','h',s.harm],['chips','r',role],['scope','o',scope]])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset[k]===v);
-kick()}
-let used=shared;const keep=()=>{if(used)history.replaceState(null,'','#'+save(s))};
-function put(h){if(role==='main'&&!solo())s.seed=h;else bag()[role]=h;draw()}
-const cast=r=>{stop();const p=theme(s,mode),to=WIDE[r]?home(r,p):locate(p[r],pos);role=r;pos=to;draw();$('hex').value=WIDE[r]&&!solo()?src[r]:shown[r]};
+for(const[i,k,v]of[['modes','m',mode],['langs','l',lang],['fmts','f',fmt],['harm','h',custom?null:s.harm],['chips','r',role],['scope','o',scope]])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset[k]===v);
+paintCards();kick()}
+let used=false;const keep=()=>{if(used)history.replaceState(null,'','#'+save(s))};
+function put(h){
+  clearError();
+  if(role==='main'&&!solo()){
+    if(h!==s.seed)matchMain(h);
+  }else bag()[role]=h;
+  draw();
+}
+const cast=r=>{stop();const p=theme(s,mode),to=WIDE[r]?home(r,p):locate(p[r],pos);role=r;pos=to;clearError();draw();$('hex').value=currentHex()};
 const grab=e=>{const b=cv.getBoundingClientRect(),d=r=>{const[x,y]=px2(hand[r]);return Math.hypot(e.clientX-b.left-x,e.clientY-b.top-y)},r=COLOURS.reduce((a,c)=>d(c)<d(a)?c:a);const near=e.pointerType==='touch'?26:18;return WIDE[role]&&d(role)<near?role:d(r)<near&&r};
 
 /* pointer, keys, typing: three ways to say the same thing */
 let held=false,from=null;const at=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left-S/2)/R,(e.clientY-b.top-S/2)/R]};
-const aim=e=>{const[x,y]=at(e);lens=[x,y];pos={H:hueAt(Math.atan2(y,x)),t:Math.min(1,Math.hypot(x,y)),f:pos.f};used=true;put(colourAt(pos))};
-cv.addEventListener('pointerdown',e=>{if(e.button)return;$('hex').blur();stop();held=true;cv.setPointerCapture(e.pointerId);const r=grab(e);if(r)from=[e.clientX,e.clientY],r!==role&&cast(r);else aim(e)});
+const aim=e=>{const[x,y]=at(e);lens=[x,y];pos={H:hueAt(Math.atan2(y,x)),t:Math.min(1,Math.hypot(x,y)),f:pos.f<.01?START:pos.f};used=true;put(colourAt(pos))};
+cv.addEventListener('pointerdown',e=>{if(e.button)return;$('hex').blur();stop();held=true;cv.setPointerCapture(e.pointerId);const r=grab(e);if(r&&(!$('advanced').hidden||r===role))from=[e.clientX,e.clientY],r!==role&&cast(r);else aim(e)});
 cv.addEventListener('pointermove',e=>{if(held){if(from&&Math.hypot(e.clientX-from[0],e.clientY-from[1])<5)return;from=null;aim(e)}else{lens=at(e);kick()}});
 const drop=()=>{from=null;if(held){held=false;keep()}lens=null;kick()};cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);cv.addEventListener('pointerleave',()=>{if(!held){lens=null;kick()}});
 for(const i of['hue','deep','str']){$(i).addEventListener('input',e=>{stop();used=true;const v=+e.target.value;if(i==='hue')pos.H=hueAt(v/360*TAU);else if(i==='deep')pos.t=v/100;else pos.f=v/100;put(colourAt(pos))});$(i).addEventListener('change',keep);$(i).addEventListener('focus',()=>{stop();kick()});$(i).addEventListener('blur',kick)}
-const typed=e=>{const v=e.target.value.trim(),h=(/^#?[0-9a-f]{6}$/i.test(v)||e.type==='change')&&norm(v);if(h){used=true;pos=locate(h,pos);put(h);keep()}else if(e.type==='change')e.target.value=WIDE[role]&&!solo()?src[role]:shown[role]};
-$('hex').addEventListener('focus',()=>stop());$('hex').addEventListener('input',typed);$('hex').addEventListener('change',typed);
-$('rings').onclick=e=>{const r=e.target.dataset.r;if(r)cast(r);};$('roles').onchange=e=>cast(e.target.value);
+function clearError(){
+  $('hex-error').textContent='';
+  $('hex').removeAttribute('aria-invalid');
+}
+function chooseHex(h){
+  stop(false);
+  clearError();
+  used=true;
+  pos=locate(h,pos);
+  put(h);
+}
+function typed(e){
+  const field=$('hex'),v=field.value.trim(),h=norm(v);
+  clearError();
+  if(h&&(e.type!=='input'||/^#?[0-9a-f]{6}$/i.test(v))){
+    if(h!==currentHex()){chooseHex(h);keep()}
+    if(e.type!=='input')field.value=h;
+  }else if(!h&&e.type!=='input'){
+    $('hex-error').textContent='Enter 3 or 6 hex digits.';
+    field.setAttribute('aria-invalid','true');
+    if(e.type==='blur')field.value=currentHex();
+  }
+}
+$('hex').oninput=typed;
+$('hex').onblur=typed;
+$('hex').onkeydown=e=>{
+  if(e.key==='Enter'){typed(e);$('hex').select()}
+  if(e.key==='Escape'){clearError();$('hex').value=currentHex()}
+};
+$('picker').oninput=e=>{chooseHex(norm(e.target.value));$('hex').value=currentHex()};
+$('picker').onchange=keep;
+function editRole(r){
+  fineTune(true);
+  cast(r);
+}
+$('rings').onclick=e=>{const r=e.target.dataset.r;if(r)editRole(r)};
+$('roles').onchange=e=>editRole(e.target.value);
 $('chips').onclick=e=>{if(e.target.dataset.r)cast(e.target.dataset.r)};
-$('harm').onclick=e=>{const h=e.target.closest('button')?.dataset.h;if(h){stop();used=true;s.harm=h;s.edits.all={};for(const r of COLOURS)delete s.edits.dark[r];scope='both';cast('main');keep()}};
-$('fix').onclick=()=>{const h=fix(theme(s,mode),role);if(h){pos=locate(h,pos);put(h);keep();$('hex').focus()}else $('verdict').textContent='No shade of this works here. Change the colour behind it.'};
-$('back').onclick=()=>{delete bag()[role];cast(role);keep();$('hex').focus()};
+$('harm').onclick=e=>{const h=e.target.closest('button')?.dataset.h;if(h){stop();used=true;matchMain(s.seed,h);scope='both';cast('main');keep()}};
+$('fix').onclick=()=>{const h=fix(theme(s,mode),role);if(h){pos=locate(h,pos);put(h);keep();$('hex').focus()}else $('verdict').textContent='No shade of this works here. Change the color behind it.'};
+$('back').onclick=()=>{
+  const initial=initialColour();
+  if(!initial)delete bag()[role];
+  else if(role==='main')s.seed=initial;
+  else s.edits.all[role]=initial;
+  cast(role);keep();$('hex').focus();
+};
 $('modes').onclick=e=>{const m=e.target.dataset.m;if(m){stop();mode=m;scope='both';cast(role)}};$('scope').onclick=e=>{const o=e.target.dataset.o;if(o){stop();scope=o;cast(WIDE[role]?role:'main')}};$('langs').onclick=e=>{const l=e.target.dataset.l;if(l){lang=l;scene();draw()}};$('fmts').onclick=e=>{if(e.target.dataset.f){fmt=e.target.dataset.f;draw()}};
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);$('said').textContent=m}catch{$('said').textContent='The browser blocked copying. Select the text instead.'}};
 $('copy').onclick=()=>copy($('out').textContent,'Copied.');$('share').onclick=()=>{used=true;keep();copy(location.href,'Link copied.')};
 $('down').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('out').textContent],{type:'text/plain'}));a.download=fmt==='json'?'theme.json':'theme.css';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
-addEventListener('hashchange',()=>{const n=load(location.hash);if(n){stop();used=true;s=n;scope='both';role='main';pos=locate(s.seed);draw()}});
+
 new ResizeObserver(()=>{size();kick()}).observe($('wheel'));
 
 /* For its first four seconds the wheel turns by itself, to show what it does. */
-let roam=0;function stop(){cancelAnimationFrame(roam);roam=0}
-scene();size();draw();
-if(!shared&&!calm){const t0=performance.now()+500,H0=angOf(pos.H);const step=n=>{const a=Math.min(1,Math.max(0,(n-t0)/4000));pos={H:hueAt(H0+(1-(1-a)**3)*TAU*.8),t:RING-.02,f:START};put(colourAt(pos));roam=a<1?requestAnimationFrame(step):0};roam=requestAnimationFrame(step)}
+let roam=0;
+function stop(persist=true){
+  if(!roam)return;
+  cancelAnimationFrame(roam);
+  roam=0;
+  if(persist){used=true;keep()}
+}
+function introWheel(){
+  const t0=performance.now()+500,H0=angOf(pos.H);
+  function step(now){
+    const t=Math.min(1,Math.max(0,(now-t0)/4000));
+    pos={H:hueAt(H0+(1-(1-t)**3)*TAU),t:RING-.02,f:START};
+    put(t===1?startColor:colourAt(pos));
+    roam=t<1?requestAnimationFrame(step):0;
+  }
+  roam=requestAnimationFrame(step);
+}
+let preview = 'artwork', filter = 'all', library = false;
+let sets = suggestions(s.seed), displayed = [], toastTimer;
+// Vary the amount of the main color in the six prints. Swatch order always
+// follows Main, Support, Accent, Extra, including when the paper changes.
+const inkOrder=['abcd','dbac','dbca','abcd','bdac','abcd'];
+const copyIcon = $('copy-hex').innerHTML;
+const arrow = '<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>';
+const check = '<svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>';
+
+// Keep one set of suggestions for the current main color. The wheel uses the
+// same values as the gallery, including when the intro is animating.
+function matchMain(seed, harmony=s.harm) {
+  if (sets[0].colours[0] !== seed) sets = suggestions(seed);
+  original = sets.find(item=>item.harm===harmony);
+  applyCombination(s,original);
+  if (library) {
+    library = false;
+    buildCards();
+  }
+}
+
+function buildCards() {
+  const items = library ? COLLECTION : sets;
+  $('headline').textContent = library ? 'Ready-made palettes' : 'Your combinations';
+  $('library').textContent = library ? 'Back to your combinations' : 'Browse 12 ready-made palettes';
+  $('filters').hidden = !library;
+  for (const btn of $('filters').children) btn.setAttribute('aria-pressed',btn.dataset.tag===filter);
+  for (const btn of $('views').children) btn.setAttribute('aria-pressed',btn.dataset.view===preview);
+  $('collection').innerHTML = items.map((item,i) => {
+    if (library && filter !== 'all' && !item.tags.includes(filter)) return '';
+    let example = '';
+    if (preview==='artwork') example = `<div class="print">${printArt(i)}</div>`;
+    if (preview==='type') example = `<div class="print type">
+      <strong>${item.name}</strong><span></span>
+      <button data-action="pair" aria-label="Copy text and background colors for ${item.name}">Copy pair</button>
+    </div>`;
+    return `<article data-index="${i}" aria-labelledby="title-${i}">
+      ${example}
+      <div class="inks ${preview}">${'<button data-action="swatch"></button>'.repeat(4)}</div>
+      <div class="caption"><h3 id="title-${i}">${item.name}</h3>
+        <button data-action="copy" aria-label="Copy all four colors in ${item.name}" title="Copy all four hex codes">${copyIcon} Copy</button>
+        <button data-action="use"></button>
+      </div></article>`;
+  }).join('');
+  displayed = [...$('collection').children].map(el=>({
+    index:Number(el.dataset.index), print:el.querySelector('.print'),
+    swatches:[...el.querySelector('.inks').children], use:el.querySelector('[data-action="use"]')
+  }));
+}
+
+// Update paint and codes in place. Replacing cards on each drag would lose focus.
+function paintCards() {
+  const items = library ? COLLECTION : sets;
+  for (const card of displayed) {
+    const item = items[card.index];
+    if (card.item!==item) {
+      card.item = item;
+      if (preview==='type') {
+        const {paper,ink,contrast} = typePair(item.colours);
+        card.print.style.setProperty('--ground',paper);
+        card.print.style.setProperty('--letters',ink);
+        card.print.querySelector('span').textContent = `${ink} on ${paper} · ${(Math.floor(contrast*10)/10).toFixed(1)}:1`;
+      }
+      item.colours.forEach((hex,i)=>{
+        const button=card.swatches[i];
+        if (button.dataset.hex===hex) return;
+        if (preview==='artwork') card.print.style.setProperty('--'+(library?'abcd':inkOrder[card.index])[i],hex);
+        button.style.background=hex;
+        button.style.color=wordsOn(hex);
+        button.textContent=button.dataset.hex=hex;
+        button.title='Copy '+hex;
+        button.setAttribute('aria-label',button.title);
+      });
+    }
+    const active=isCurrent(item,src);
+    if (active===card.active) continue;
+    card.active=active;
+    card.use.innerHTML=active ? 'In use '+check : 'Use '+arrow;
+    card.use.setAttribute('aria-pressed',active);
+    card.use.setAttribute('aria-label',(active?'View ':'Use ')+item.name+' in the theme sample');
+  }
+}
+
+async function copyColours(colours) {
+  const text = colours.join(' '), notice = $('toast');
+  clearTimeout(toastTimer);
+  try {
+    await navigator.clipboard.writeText(text);
+    notice.textContent = colours.length===1 ? `${text} copied` : `${colours.length} colors copied`;
+    toastTimer = setTimeout(()=>notice.replaceChildren(),2200);
+  } catch {
+    notice.textContent = 'Select and copy these colors';
+    const field = document.createElement('input');
+    field.readOnly = true;
+    field.value = text;
+    field.setAttribute('aria-label','Hex codes');
+    field.onblur = ()=>notice.replaceChildren();
+    notice.append(field);
+    field.focus();
+    field.select();
+  }
+}
+
+function goTo(section) {
+  section.focus({preventScroll:true});
+  section.scrollIntoView({block:'start'});
+}
+function toWheel() {
+  $('brand').focus({preventScroll:true});
+  window.scrollTo({top:0});
+}
+function fineTune(open) {
+  $('editor').classList.toggle('tuning', open);
+  $('advanced').hidden = !open;
+  $('tune').setAttribute('aria-expanded',open);
+  $('tune').querySelector('span').textContent=open?'Done':'Fine-tune';
+  if (!open) {
+    scope='both';
+    cast('main');
+  }
+}
+
+$('tune').onclick = ()=>fineTune($('advanced').hidden);
+$('copy-hex').onclick = ()=>copyColours([currentHex()]);
+$('see').onclick = ()=>{
+  if (library) {library=false;buildCards();paintCards()}
+  goTo($('headline'));
+};
+$('see-theme').onclick = ()=>goTo($('sample'));
+$('choose').onclick = ()=>{fineTune(false);toWheel()};
+$('library').onclick = ()=>{
+  library=!library;
+  filter='all';
+  buildCards();
+  paintCards();
+  goTo($('headline'));
+};
+$('filters').onclick = e => {
+  const button = e.target.closest('button');
+  if (button) {filter=button.dataset.tag;buildCards();paintCards()}
+};
+$('views').onclick = e => {
+  const button = e.target.closest('button');
+  if (button) {preview=button.dataset.view;buildCards();paintCards()}
+};
+$('collection').onclick = e => {
+  const btn=e.target.closest('button');
+  if (!btn) return;
+  const item=(library?COLLECTION:sets)[btn.closest('article').dataset.index];
+  switch (btn.dataset.action) {
+    case 'swatch': return copyColours([btn.dataset.hex]);
+    case 'copy': return copyColours(item.colours);
+    case 'pair': {
+      const {ink,paper}=typePair(item.colours);
+      return copyColours([ink,paper]);
+    }
+    case 'use':
+      // The palette shows the original inks, before the dark theme adapts them.
+      mode='light';
+      if (!isCurrent(item,src)) {
+        original=item;
+        applyCombination(s,item);
+        used=true;
+        keep();
+      }
+      if (library) {
+        sets=suggestions(s.seed);
+        library=false;
+        buildCards();
+      }
+      fineTune(false);
+      goTo($('sample'));
+  }
+};
+
+function start() {
+  stop(false);
+  const saved=load(location.hash);
+  const seed=location.hash.startsWith('#match-') && norm(location.hash.slice(7));
+  used=!!(saved||seed);
+  clearError();
+  library=false;
+  s=saved||fresh(seed||startColor);
+  sets=suggestions(s.seed);
+  if (saved) original=originalCombination(s);
+  else matchMain(s.seed);
+  role='main';
+  scope='both';
+  pos=locate(s.seed);
+  buildCards();
+  size();
+  draw();
+  $('hex').value=currentHex();
+  if (!location.hash && !calm) introWheel();
+}
+
+// Freeze the intro before the user can select, edit or copy any moving color.
+for (const event of ['pointerdown','keydown','focusin','wheel','touchstart']) {
+  document.addEventListener(event,()=>stop(),{capture:true,passive:true});
+}
+addEventListener('hashchange',start);
+scene();
+start();
+
 </script></body></html>

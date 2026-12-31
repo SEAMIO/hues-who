@@ -32,11 +32,11 @@ const COLOURS=['main','support','accent','extra'],NEUTRALS=['page','surface','in
 const pale=t=>t<.35?.55:.22,deep=t=>t>.72?.45:.86,same=t=>t,mid=t=>t<.35?.7:t>.72?.62:t>.54?.42:.7;
 const HARMONIES={
 complementary:{say:'Two opposites, light and dark. The most contrast.',at:{support:[0,deep],accent:[180,same],extra:[0,pale]},line:['support','accent']},
-monochromatic:{say:'One colour at four depths. The calmest.',at:{support:[0,deep],accent:[0,mid],extra:[0,pale]},line:['support','extra']},
-analogous:{say:'Neighbours on the wheel. Easy on the eye.',at:{support:[-32,same],accent:[32,same],extra:[0,pale]},line:['support','main','accent']},
+monochromatic:{say:'One color at four depths. The calmest.',at:{support:[0,deep],accent:[0,mid],extra:[0,pale]},line:['support','extra']},
+analogous:{say:'Neighbors on the wheel. Easy on the eye.',at:{support:[-32,same],accent:[32,same],extra:[0,pale]},line:['support','main','accent']},
 split:{say:'The two either side of the opposite. Lively, not harsh.',at:{support:[150,same],accent:[210,same],extra:[0,pale]},line:['main','support','accent','main']},
 triadic:{say:'Three, evenly spaced. Playful and balanced.',at:{support:[240,same],accent:[120,same],extra:[0,pale]},line:['main','support','accent','main']},
-tetradic:{say:'Two pairs of opposites. The most colourful.',at:{support:[60,same],accent:[180,same],extra:[240,same]},line:['main','support','accent','extra','main']}};
+tetradic:{say:'Two pairs of opposites. The most colorful.',at:{support:[60,same],accent:[180,same],extra:[240,same]},line:['main','support','accent','extra','main']}};
 const partner=(b,harm,r)=>{const[d,f]=HARMONIES[harm].at[r];return{H:hueAt(angOf(b.H)+d/360*TAU),t:f(b.t),f:b.f}};
 const RULES={ink:[7,['page','surface']],muted:[4.5,['page','surface']],line:[3,['page','surface']]};
 const worst=(p,r,h=p[r])=>Math.min(...RULES[r][1].map(b=>ratio(h,p[b])));
@@ -66,3 +66,30 @@ const fresh=(seed,harm='triadic')=>({seed,harm,edits:{all:{},light:{},dark:{}}})
 const save=s=>[s.seed.slice(1),s.harm,...Object.entries(s.edits).flatMap(([m,e])=>Object.entries(e).map(([r,h])=>`${m}.${r}.${h.slice(1)}`))].join();
 function load(t){const[a,h,...e]=String(t).replace(/^#/,'').split(','),seed=norm(a);if(!seed)return null;const s=fresh(seed,Object.hasOwn(HARMONIES,h)?h:undefined);
 for(const x of e){const[m,r,v]=x.split('.');if((m==='all'?COLOURS.slice(1):m==='light'?NEUTRALS:m==='dark'?ROLES:[]).includes(r)&&norm(v))s.edits[m][r]=norm(v)}return s}
+
+/* Harmony, starting angle for greys, maximum chroma, and an OKLCH ramp.
+   The seed takes the nearest slot so no companion disappears into it. */
+const MATCHES=[
+  ['monochromatic',  0,.14,[.27,.48,.72,.95]],
+  ['analogous',    157,.11,[.29,.52,.71,.92]],
+  ['complementary',240,.18,[.25,.51,.73,.94]],
+  ['split',         44,.15,[.28,.47,.75,.95]],
+  ['triadic',      347,.17,[.26,.50,.70,.93]],
+  ['tetradic',     210,.19,[.24,.48,.69,.91]]
+];
+function matchesFor(seed){
+  const {L,C,H}=lch(seed);
+  return MATCHES.map(([harm,angle,limit,ramp])=>{
+    const tonal=harm==='monochromatic';
+    const start=!tonal&&C<.02?angle*TAU/360:angOf(H);
+    const strength=Math.min(limit,tonal?C:.105+.45*C);
+    const nearest=ramp.reduce((x,y)=>Math.abs(x-L)<Math.abs(y-L)?x:y);
+    const tones=ramp.filter(t=>t!==nearest);
+    const partners=COLOURS.slice(1).map((role,i)=>{
+      const hue=hueAt(start+HARMONIES[harm].at[role][0]*TAU/360);
+      const chroma=strength*[.63,1,.36][i];
+      return hex(tones[i],Math.min(chroma,.87*maxC(tones[i],hue)),hue);
+    });
+    return {harm,colours:[seed,...partners]};
+  });
+}
